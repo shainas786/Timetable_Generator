@@ -1,0 +1,12 @@
+label,subject,periods_per_week
+TML,Tamil,5
+ENG,English,5
+MTH,Maths,6
+SCI,Science,4
+SOC,Social,4
+HIS,History,3
+ART,Art & Craft,2
+PET,Physical Education,2
+GK,General Knowledge,1
+CS,Computer Science,2
+IML,Introduction to Machine Learning,5

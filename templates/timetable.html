@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generated Timetable</title>
+</head>
+<body>
+    <h1>Generated Timetable</h1>
+    {% for class_name, days in timetable.items() %}
+        <h2>Class: {{ class_name }}</h2>
+        <table border="1">
+            <tr>
+                <th>Day</th>
+                {% for i in range(7) %}
+                    <th>Period {{ i + 1 }}</th>
+                {% endfor %}
+            </tr>
+            {% for day, periods in days.items() %}
+                <tr>
+                    <td>{{ day }}</td>
+                    {% for period in periods %}
+                        <td>{{ period }}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </table>
+        <br>
+    {% endfor %}
+    <a href="/">Generate Another Timetable</a>
+</body>
+</html>

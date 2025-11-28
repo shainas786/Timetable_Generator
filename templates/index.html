@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timetable Generator</title>
+</head>
+<body>
+    <h1>Timetable Generator</h1>
+    <form action="/" method="POST">
+        <label for="num_classes">Number of Classes:</label>
+        <input type="number" id="num_classes" name="num_classes" min="1" required><br><br>
+
+        <div id="classes"></div>
+
+        <button type="submit">Generate Timetable</button>
+    </form>
+
+    <script>
+        document.getElementById('num_classes').addEventListener('input', function () {
+            const numClasses = parseInt(this.value);
+            const classesDiv = document.getElementById('classes');
+            classesDiv.innerHTML = '';
+            
+            for (let i = 0; i < numClasses; i++) {
+                const classDiv = document.createElement('div');
+                classDiv.innerHTML = `
+                    <h3>Class ${i + 1}</h3>
+                    <label for="class_name_${i}">Class Name:</label>
+                    <input type="text" id="class_name_${i}" name="class_name_${i}" required><br><br>
+                    
+                    <label for="num_subjects_${i}">Number of Subjects:</label>
+                    <input type="number" id="num_subjects_${i}" name="num_subjects_${i}" min="1" required><br><br>
+
+                    <div id="subjects_${i}"></div>
+
+                    <label for="num_labs_${i}">Number of Labs:</label>
+                    <input type="number" id="num_labs_${i}" name="num_labs_${i}" min="0" required><br><br>
+
+                    <div id="labs_${i}"></div>
+                `;
+
+                classDiv.querySelector(`#num_subjects_${i}`).addEventListener('input', function () {
+                    const numSubjects = parseInt(this.value);
+                    const subjectsDiv = classDiv.querySelector(`#subjects_${i}`);
+                    subjectsDiv.innerHTML = '';
+
+                    for (let j = 0; j < numSubjects; j++) {
+                        const subjectDiv = document.createElement('div');
+                        subjectDiv.innerHTML = `
+                            <label for="subject_name_${i}_${j}">Subject ${j + 1} Name:</label>
+                            <input type="text" id="subject_name_${i}_${j}" name="subject_name_${i}_${j}" required><br><br>
+
+                            <label for="repetitions_${i}_${j}">Repetitions:</label>
+                            <input type="number" id="repetitions_${i}_${j}" name="repetitions_${i}_${j}" min="1" required><br><br>
+
+                            <label for="staff_name_${i}_${j}">Staff Name:</label>
+                            <input type="text" id="staff_name_${i}_${j}" name="staff_name_${i}_${j}" required><br><br>
+                        `;
+                        subjectsDiv.appendChild(subjectDiv);
+                    }
+                });
+
+                classDiv.querySelector(`#num_labs_${i}`).addEventListener('input', function () {
+                    const numLabs = parseInt(this.value);
+                    const labsDiv = classDiv.querySelector(`#labs_${i}`);
+                    labsDiv.innerHTML = '';
+
+                    for (let k = 0; k < numLabs; k++) {
+                        const labDiv = document.createElement('div');
+                        labDiv.innerHTML = `
+                            <label for="lab_name_${i}_${k}">Lab ${k + 1} Name:</label>
+                            <input type="text" id="lab_name_${i}_${k}" name="lab_name_${i}_${k}" required><br><br>
+
+                            <label for="mentors_${i}_${k}">Mentors (comma-separated):</label>
+                            <input type="text" id="mentors_${i}_${k}" name="mentors_${i}_${k}" required><br><br>
+                        `;
+                        labsDiv.appendChild(labDiv);
+                    }
+                });
+
+                classesDiv.appendChild(classDiv);
+            }
+        });
+    </script>
+</body>
+</html>
