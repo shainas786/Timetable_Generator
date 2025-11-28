@@ -1,0 +1,128 @@
+# 📅 Timetable Generator
+
+A Flask-based **Automatic Timetable Generator** using **CSP (Constraint Satisfaction Problem)** and **Backtracking** to create conflict-free schedules for
+multiple classes, subjects, staff, and lab sessions.
+
+🔗 **Live App:**
+[https://timetable-generator-r8oy.onrender.com]
+
+---
+
+## 🚀 Features
+
+* Automatic timetable generation for any number of classes
+* Ensures **zero staff conflicts**
+* CSP + Backtracking algorithm
+* Dynamic UI for adding:
+
+  * Classes
+  * Subjects
+  * Repetitions
+  * Staff
+  * Labs & mentors
+* Render deployment-ready
+
+
+
+## 🛠 Technologies Used
+
+* Python
+* Flask
+* Gunicorn
+* HTML / JavaScript
+* CSP Backtracking Algorithm
+
+---
+
+## 🔧 Running Locally
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/shainas786/Timetable_Generator
+cd Timetable_Generator
+```
+
+### 2. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Run Flask App
+
+```bash
+python app.py
+```
+
+### 4. Open in Browser
+
+```
+http://localhost:5000/
+```
+
+---
+
+## 🌐 Deployment (Render)
+
+This project is pre-configured for Render.
+
+### Procfile
+
+```
+web: gunicorn app:app
+```
+
+### Deployment Steps
+
+1. Push code to GitHub
+2. Go to Render → New Web Service
+3. Connect the repository
+4. Deploy with `gunicorn app:app`
+
+---
+
+## 🧠 Algorithm Overview
+
+### CSP (Constraint Satisfaction Problem)
+
+* Variables: class periods across 5 days × 7 periods
+* Domain: subjects and lab sessions
+* Constraints:
+
+  * A staff member cannot teach two classes at the same time
+  * Subject repetition count must be satisfied
+  * One session per period per class
+
+### Backtracking
+
+* Assign subjects recursively
+* Check conflicts
+* Undo assignments on failure
+* Produces a valid conflict-free timetable
+
+---
+
+## 🤝 Contributing
+
+Pull requests and suggestions are welcome to improve:
+
+* UI/UX
+* Lab scheduling logic
+* Performance
+* ML-based conflict prediction
+
+---
+
+## 📜 License
+
+This project is open-source under the **MIT License**.
+
+---
+
+## 👤 Author
+
+**Shainas Praveen**
+AI & Data Science Student
+GitHub: [https://github.com/shainas786]
+
